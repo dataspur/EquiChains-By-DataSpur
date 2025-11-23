@@ -1,4 +1,4 @@
-// EquiChain Application
+// EquiChain Advanced Application with LipChip RFID Integration
 const app = {
   state: {
     currentRole: null,
@@ -8,12 +8,16 @@ const app = {
     workflowStep: 1,
     uploadedPhotos: {},
     signatureSigned: false,
+    verificationMethod: 'lipchip', // 'lipchip', 'biometric', 'manual'
     horses: [
       {
         id: 1,
         name: "Princess Fortune",
         certNumber: "AQHA-2025-000001",
         microchipId: "985112345678901",
+        lipchipId: "LC-2025-00001",
+        lipchipTemp: 99.8,
+        lipchipBaselineTemp: 99.5,
         birthDate: "2024-03-15",
         color: "Sorrel",
         markings: "Star on forehead",
@@ -23,15 +27,44 @@ const app = {
         currentOwner: "John Smith",
         healthStatus: "current",
         baselineCreated: true,
-        cogginsDate: "2025-09-15",
-        cogginsStatus: "Negative",
-        vaccinationsDate: "2025-08-01"
+        // Comprehensive Coggins Test Details
+        coggins: {
+          date: "2025-09-15",
+          status: "Negative",
+          labName: "Texas A&M Veterinary Diagnostic Laboratory",
+          accessionNumber: "COG-2025-78432",
+          veterinarian: "Dr. Sarah Mitchell, DVM",
+          expiryDate: "2026-09-15"
+        },
+        // Comprehensive Vaccination Records
+        vaccinations: [
+          { type: "EWT (Eastern/Western Encephalomyelitis, Tetanus)", date: "2025-08-01", nextDue: "2026-08-01", status: "current" },
+          { type: "West Nile Virus", date: "2025-08-01", nextDue: "2026-08-01", status: "current" },
+          { type: "Influenza/Rhinopneumonitis", date: "2025-07-15", nextDue: "2025-12-15", status: "current" },
+          { type: "Rabies", date: "2025-06-01", nextDue: "2026-06-01", status: "current" }
+        ],
+        // Health Certificates
+        healthCertificates: [
+          { type: "Interstate", issueDate: "2025-10-01", expiryDate: "2025-10-31", destination: "Oklahoma City, OK", vetName: "Dr. Sarah Mitchell, DVM", certNumber: "TX-INT-2025-45678" }
+        ],
+        // Last Check-In Location
+        lastCheckIn: {
+          location: "AQHA World Championship Show",
+          venue: "Oklahoma State Fair Park, Oklahoma City, OK",
+          date: "2025-11-15",
+          time: "08:32:14",
+          method: "LipChip RFID + Biometric",
+          verifiedBy: "Lisa Martinez"
+        }
       },
       {
         id: 2,
         name: "Midnight Runner",
         certNumber: "AQHA-2025-000002",
         microchipId: "985112345678902",
+        lipchipId: "LC-2025-00002",
+        lipchipTemp: 100.8,
+        lipchipBaselineTemp: 99.6,
         birthDate: "2024-01-20",
         color: "Black",
         markings: "White sock on right front",
@@ -41,15 +74,38 @@ const app = {
         currentOwner: "Sarah Johnson",
         healthStatus: "expiring_soon",
         baselineCreated: true,
-        cogginsDate: "2024-11-15",
-        cogginsStatus: "Negative",
-        vaccinationsDate: "2025-01-10"
+        coggins: {
+          date: "2024-11-15",
+          status: "Negative",
+          labName: "Oklahoma Animal Disease Diagnostic Lab",
+          accessionNumber: "COG-2024-92145",
+          veterinarian: "Dr. Michael Chen, DVM",
+          expiryDate: "2025-11-15"
+        },
+        vaccinations: [
+          { type: "EWT (Eastern/Western Encephalomyelitis, Tetanus)", date: "2025-01-10", nextDue: "2026-01-10", status: "current" },
+          { type: "West Nile Virus", date: "2025-01-10", nextDue: "2026-01-10", status: "current" },
+          { type: "Influenza/Rhinopneumonitis", date: "2025-01-10", nextDue: "2025-06-10", status: "expired" },
+          { type: "Rabies", date: "2024-12-01", nextDue: "2025-12-01", status: "expiring_soon" }
+        ],
+        healthCertificates: [],
+        lastCheckIn: {
+          location: "Regional Quarter Horse Show",
+          venue: "Will Rogers Memorial Center, Fort Worth, TX",
+          date: "2025-11-10",
+          time: "14:22:08",
+          method: "Biometric Scan",
+          verifiedBy: "James Wilson"
+        }
       },
       {
         id: 3,
         name: "Golden Star",
         certNumber: "AQHA-2025-000003",
         microchipId: "985112345678903",
+        lipchipId: null,
+        lipchipTemp: null,
+        lipchipBaselineTemp: null,
         birthDate: "2023-05-10",
         color: "Palomino",
         markings: "Blaze, two white socks",
@@ -59,15 +115,31 @@ const app = {
         currentOwner: "Mike Davis",
         healthStatus: "expired",
         baselineCreated: false,
-        cogginsDate: "2024-05-10",
-        cogginsStatus: "Negative",
-        vaccinationsDate: "2024-06-01"
+        coggins: {
+          date: "2024-05-10",
+          status: "Negative",
+          labName: "UC Davis Veterinary Lab",
+          accessionNumber: "COG-2024-34521",
+          veterinarian: "Dr. Emily Parker, DVM",
+          expiryDate: "2025-05-10"
+        },
+        vaccinations: [
+          { type: "EWT (Eastern/Western Encephalomyelitis, Tetanus)", date: "2024-06-01", nextDue: "2025-06-01", status: "expired" },
+          { type: "West Nile Virus", date: "2024-06-01", nextDue: "2025-06-01", status: "expired" },
+          { type: "Influenza/Rhinopneumonitis", date: "2024-06-01", nextDue: "2024-12-01", status: "expired" },
+          { type: "Rabies", date: "2024-06-01", nextDue: "2025-06-01", status: "expired" }
+        ],
+        healthCertificates: [],
+        lastCheckIn: null
       },
       {
         id: 4,
         name: "Thunder Bay",
         certNumber: "AQHA-2025-000004",
         microchipId: "985112345678904",
+        lipchipId: "LC-2025-00004",
+        lipchipTemp: 99.4,
+        lipchipBaselineTemp: 99.5,
         birthDate: "2024-06-22",
         color: "Bay",
         markings: "No markings",
@@ -77,15 +149,40 @@ const app = {
         currentOwner: "Lisa Brown",
         healthStatus: "current",
         baselineCreated: true,
-        cogginsDate: "2025-10-01",
-        cogginsStatus: "Negative",
-        vaccinationsDate: "2025-09-15"
+        coggins: {
+          date: "2025-10-01",
+          status: "Negative",
+          labName: "Colorado State University VDL",
+          accessionNumber: "COG-2025-56789",
+          veterinarian: "Dr. Robert Hayes, DVM",
+          expiryDate: "2026-10-01"
+        },
+        vaccinations: [
+          { type: "EWT (Eastern/Western Encephalomyelitis, Tetanus)", date: "2025-09-15", nextDue: "2026-09-15", status: "current" },
+          { type: "West Nile Virus", date: "2025-09-15", nextDue: "2026-09-15", status: "current" },
+          { type: "Influenza/Rhinopneumonitis", date: "2025-09-15", nextDue: "2026-03-15", status: "current" },
+          { type: "Rabies", date: "2025-09-15", nextDue: "2026-09-15", status: "current" }
+        ],
+        healthCertificates: [
+          { type: "Interstate", issueDate: "2025-11-01", expiryDate: "2025-11-30", destination: "Las Vegas, NV", vetName: "Dr. Robert Hayes, DVM", certNumber: "CO-INT-2025-12345" }
+        ],
+        lastCheckIn: {
+          location: "AQHA World Championship Show",
+          venue: "Oklahoma State Fair Park, Oklahoma City, OK",
+          date: "2025-11-15",
+          time: "09:15:42",
+          method: "LipChip RFID + Biometric",
+          verifiedBy: "Lisa Martinez"
+        }
       },
       {
         id: 5,
         name: "Silver Bullet",
         certNumber: "AQHA-2025-000005",
         microchipId: "985112345678905",
+        lipchipId: "LC-2025-00005",
+        lipchipTemp: 99.6,
+        lipchipBaselineTemp: 99.5,
         birthDate: "2023-12-05",
         color: "Gray",
         markings: "Star and snip",
@@ -95,9 +192,29 @@ const app = {
         currentOwner: "Tom Wilson",
         healthStatus: "current",
         baselineCreated: true,
-        cogginsDate: "2025-08-20",
-        cogginsStatus: "Negative",
-        vaccinationsDate: "2025-07-30"
+        coggins: {
+          date: "2025-08-20",
+          status: "Negative",
+          labName: "Texas A&M Veterinary Diagnostic Laboratory",
+          accessionNumber: "COG-2025-67890",
+          veterinarian: "Dr. Sarah Mitchell, DVM",
+          expiryDate: "2026-08-20"
+        },
+        vaccinations: [
+          { type: "EWT (Eastern/Western Encephalomyelitis, Tetanus)", date: "2025-07-30", nextDue: "2026-07-30", status: "current" },
+          { type: "West Nile Virus", date: "2025-07-30", nextDue: "2026-07-30", status: "current" },
+          { type: "Influenza/Rhinopneumonitis", date: "2025-07-30", nextDue: "2026-01-30", status: "current" },
+          { type: "Rabies", date: "2025-07-30", nextDue: "2026-07-30", status: "current" }
+        ],
+        healthCertificates: [],
+        lastCheckIn: {
+          location: "Regional Quarter Horse Show",
+          venue: "Will Rogers Memorial Center, Fort Worth, TX",
+          date: "2025-11-10",
+          time: "10:45:33",
+          method: "LipChip RFID",
+          verifiedBy: "James Wilson"
+        }
       }
     ],
     events: [
@@ -106,6 +223,7 @@ const app = {
         name: "AQHA World Championship Show",
         date: "2025-11-15",
         location: "Oklahoma City, OK",
+        venue: "Oklahoma State Fair Park",
         totalRegistered: 432,
         checkedIn: 187
       },
@@ -114,6 +232,7 @@ const app = {
         name: "Regional Quarter Horse Show",
         date: "2025-11-10",
         location: "Fort Worth, TX",
+        venue: "Will Rogers Memorial Center",
         totalRegistered: 156,
         checkedIn: 156
       },
@@ -122,6 +241,7 @@ const app = {
         name: "Youth World Championship",
         date: "2025-12-01",
         location: "Las Vegas, NV",
+        venue: "South Point Arena",
         totalRegistered: 289,
         checkedIn: 0
       }
@@ -156,10 +276,10 @@ const app = {
     }
 
     const roles = [
-      { key: 'breeder', label: 'Breeder' },
-      { key: 'vet', label: 'Veterinarian' },
-      { key: 'facility', label: 'Facility' },
-      { key: 'public', label: 'Public' }
+      { key: 'breeder', label: 'Breeder', icon: '🐎' },
+      { key: 'vet', label: 'Veterinarian', icon: '🩺' },
+      { key: 'facility', label: 'Facility', icon: '🏟️' },
+      { key: 'public', label: 'Public', icon: '🔍' }
     ];
 
     nav.innerHTML = roles.map(r => `
@@ -177,11 +297,36 @@ const app = {
     this.state.currentView = viewName;
   },
 
+  // Temperature status helpers
+  getTempStatus(horse) {
+    if (!horse.lipchipTemp || !horse.lipchipBaselineTemp) return null;
+    const diff = Math.abs(horse.lipchipTemp - horse.lipchipBaselineTemp);
+    if (diff <= 0.5) return 'normal';
+    if (diff <= 1.0) return 'elevated';
+    return 'alert';
+  },
+
+  getTempStatusClass(status) {
+    if (status === 'normal') return 'temp-normal';
+    if (status === 'elevated') return 'temp-elevated';
+    if (status === 'alert') return 'temp-alert';
+    return '';
+  },
+
+  getTempStatusLabel(status) {
+    if (status === 'normal') return 'Normal';
+    if (status === 'elevated') return 'Slightly Elevated';
+    if (status === 'alert') return 'ALERT - Abnormal';
+    return 'N/A';
+  },
+
   renderHorsesGrid() {
     const grid = document.getElementById('horsesGrid');
     const userHorses = this.state.horses.filter(h => h.currentOwner === 'John Smith' || h.breeder === 'John Smith');
 
-    grid.innerHTML = userHorses.map(horse => `
+    grid.innerHTML = userHorses.map(horse => {
+      const tempStatus = this.getTempStatus(horse);
+      return `
       <div class="horse-card" onclick="app.viewHorseDetail(${horse.id})">
         <div class="horse-image">🐴</div>
         <div class="horse-content">
@@ -201,21 +346,38 @@ const app = {
               <span class="detail-value">${horse.color}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Birth Date:</span>
-              <span class="detail-value">${this.formatDate(horse.birthDate)}</span>
+              <span class="detail-label">Microchip:</span>
+              <span class="detail-value" style="font-family: monospace; font-size: 11px;">${horse.microchipId}</span>
             </div>
+            ${horse.lipchipId ? `
+            <div class="detail-row">
+              <span class="detail-label">LipChip:</span>
+              <span class="detail-value lipchip-badge">${horse.lipchipId}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Temp:</span>
+              <span class="detail-value ${this.getTempStatusClass(tempStatus)}">${horse.lipchipTemp}°F ${tempStatus === 'alert' ? '⚠️' : tempStatus === 'elevated' ? '⚡' : '✓'}</span>
+            </div>
+            ` : `
+            <div class="detail-row">
+              <span class="detail-label">LipChip:</span>
+              <span class="detail-value" style="color: var(--color-warning);">Not Installed</span>
+            </div>
+            `}
             <div class="detail-row">
               <span class="detail-label">Coggins:</span>
-              <span class="detail-value">${this.formatDate(horse.cogginsDate)}</span>
+              <span class="detail-value">${horse.coggins.status} - ${this.formatDate(horse.coggins.date)}</span>
             </div>
+            ${horse.lastCheckIn ? `
             <div class="detail-row">
-              <span class="detail-label">Baseline:</span>
-              <span class="detail-value">${horse.baselineCreated ? '✓ Created' : '✗ Not Created'}</span>
+              <span class="detail-label">Last Check-In:</span>
+              <span class="detail-value">${horse.lastCheckIn.location.substring(0, 20)}...</span>
             </div>
+            ` : ''}
           </div>
         </div>
       </div>
-    `).join('');
+    `}).join('');
   },
 
   viewHorseDetail(horseId) {
@@ -226,13 +388,14 @@ const app = {
     document.getElementById('breederDashboard').style.display = 'none';
     document.getElementById('horseDetail').style.display = 'block';
 
+    const tempStatus = this.getTempStatus(horse);
     const content = document.getElementById('horseDetailContent');
     content.innerHTML = `
-      <div style="background: var(--color-surface); border: 1px solid var(--color-card-border); border-radius: var(--radius-lg); padding: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 24px;">
+      <div class="horse-detail-card">
+        <div class="detail-header">
           <div>
-            <h2 style="margin-bottom: 8px;">${horse.name}</h2>
-            <p style="color: var(--color-text-secondary); font-family: monospace;">${horse.certNumber}</p>
+            <h2>${horse.name}</h2>
+            <p class="cert-number">${horse.certNumber}</p>
           </div>
           <div class="health-status ${this.getHealthStatusClass(horse.healthStatus)}">
             <span class="health-dot"></span>
@@ -240,74 +403,253 @@ const app = {
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px;">
-          <div>
-            <div class="detail-label">Microchip ID</div>
-            <div class="detail-value" style="font-family: monospace;">${horse.microchipId}</div>
-          </div>
-          <div>
-            <div class="detail-label">Birth Date</div>
-            <div class="detail-value">${this.formatDate(horse.birthDate)}</div>
-          </div>
-          <div>
-            <div class="detail-label">Color</div>
-            <div class="detail-value">${horse.color}</div>
-          </div>
-          <div>
-            <div class="detail-label">Markings</div>
-            <div class="detail-value">${horse.markings}</div>
-          </div>
-          <div>
-            <div class="detail-label">Sire</div>
-            <div class="detail-value">${horse.sire}</div>
-          </div>
-          <div>
-            <div class="detail-label">Dam</div>
-            <div class="detail-value">${horse.dam}</div>
+        <!-- Identification Section -->
+        <div class="detail-section">
+          <h3 class="section-title">🔖 Identification</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Microchip ID</div>
+              <div class="info-value mono">${horse.microchipId}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">LipChip RFID</div>
+              <div class="info-value ${horse.lipchipId ? 'lipchip-badge' : ''}">${horse.lipchipId || 'Not Installed'}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Birth Date</div>
+              <div class="info-value">${this.formatDate(horse.birthDate)}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Color</div>
+              <div class="info-value">${horse.color}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Markings</div>
+              <div class="info-value">${horse.markings}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Biometric Baseline</div>
+              <div class="info-value">${horse.baselineCreated ? '✓ Created' : '✗ Not Created'}</div>
+            </div>
           </div>
         </div>
 
-        <h3 style="margin-bottom: 16px;">Health Records Timeline</h3>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-marker">🩺</div>
-            <div class="timeline-content">
-              <div class="timeline-title">Coggins Test - ${horse.cogginsStatus}</div>
-              <div class="timeline-date">${this.formatDate(horse.cogginsDate)}</div>
+        <!-- LipChip Thermal Monitoring -->
+        ${horse.lipchipId ? `
+        <div class="detail-section lipchip-section">
+          <h3 class="section-title">🌡️ LipChip Thermal Monitoring</h3>
+          <div class="thermal-monitor">
+            <div class="thermal-reading ${this.getTempStatusClass(tempStatus)}">
+              <div class="thermal-value">${horse.lipchipTemp}°F</div>
+              <div class="thermal-label">Current Temperature</div>
             </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-marker">💉</div>
-            <div class="timeline-content">
-              <div class="timeline-title">Vaccinations Updated</div>
-              <div class="timeline-date">${this.formatDate(horse.vaccinationsDate)}</div>
-            </div>
-          </div>
-          ${horse.baselineCreated ? `
-            <div class="timeline-item">
-              <div class="timeline-marker">🔬</div>
-              <div class="timeline-content">
-                <div class="timeline-title">Biometric Baseline Created</div>
-                <div class="timeline-date">Verified by Dr. Jane Smith</div>
+            <div class="thermal-info">
+              <div class="thermal-row">
+                <span>Baseline Temperature:</span>
+                <span>${horse.lipchipBaselineTemp}°F</span>
+              </div>
+              <div class="thermal-row">
+                <span>Variance:</span>
+                <span class="${this.getTempStatusClass(tempStatus)}">${(horse.lipchipTemp - horse.lipchipBaselineTemp).toFixed(1)}°F</span>
+              </div>
+              <div class="thermal-row">
+                <span>Status:</span>
+                <span class="thermal-status ${this.getTempStatusClass(tempStatus)}">${this.getTempStatusLabel(tempStatus)}</span>
               </div>
             </div>
+          </div>
+          ${tempStatus === 'alert' ? `
+          <div class="thermal-alert">
+            ⚠️ Temperature significantly deviates from baseline. Recommend veterinary examination before event participation.
+          </div>
           ` : ''}
         </div>
+        ` : ''}
 
-        <div style="margin-top: 32px;">
-          <h3 style="margin-bottom: 16px;">Digital Certificate</h3>
-          <div class="qr-code">📱</div>
+        <!-- Coggins Test Details -->
+        <div class="detail-section">
+          <h3 class="section-title">🧪 Coggins Test (EIA)</h3>
+          <div class="coggins-card ${this.isExpired(horse.coggins.expiryDate) ? 'expired' : ''}">
+            <div class="coggins-status ${horse.coggins.status === 'Negative' ? 'negative' : 'positive'}">
+              ${horse.coggins.status === 'Negative' ? '✓' : '✗'} ${horse.coggins.status}
+            </div>
+            <div class="coggins-details">
+              <div class="coggins-row">
+                <span class="coggins-label">Test Date:</span>
+                <span>${this.formatDate(horse.coggins.date)}</span>
+              </div>
+              <div class="coggins-row">
+                <span class="coggins-label">Expiry Date:</span>
+                <span class="${this.isExpired(horse.coggins.expiryDate) ? 'expired-text' : ''}">${this.formatDate(horse.coggins.expiryDate)} ${this.isExpired(horse.coggins.expiryDate) ? '(EXPIRED)' : ''}</span>
+              </div>
+              <div class="coggins-row">
+                <span class="coggins-label">Laboratory:</span>
+                <span>${horse.coggins.labName}</span>
+              </div>
+              <div class="coggins-row">
+                <span class="coggins-label">Accession #:</span>
+                <span class="mono">${horse.coggins.accessionNumber}</span>
+              </div>
+              <div class="coggins-row">
+                <span class="coggins-label">Veterinarian:</span>
+                <span>${horse.coggins.veterinarian}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vaccination Records -->
+        <div class="detail-section">
+          <h3 class="section-title">💉 Vaccination Records</h3>
+          <div class="vaccination-grid">
+            ${horse.vaccinations.map(vax => `
+              <div class="vaccination-card ${vax.status}">
+                <div class="vax-header">
+                  <span class="vax-type">${vax.type}</span>
+                  <span class="vax-status ${vax.status}">${this.getVaxStatusLabel(vax.status)}</span>
+                </div>
+                <div class="vax-details">
+                  <div class="vax-row">
+                    <span>Given:</span>
+                    <span>${this.formatDate(vax.date)}</span>
+                  </div>
+                  <div class="vax-row">
+                    <span>Next Due:</span>
+                    <span class="${vax.status === 'expired' ? 'expired-text' : ''}">${this.formatDate(vax.nextDue)}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Health Certificates -->
+        ${horse.healthCertificates.length > 0 ? `
+        <div class="detail-section">
+          <h3 class="section-title">📋 Health Certificates</h3>
+          <div class="certificates-list">
+            ${horse.healthCertificates.map(cert => `
+              <div class="certificate-item ${this.isExpired(cert.expiryDate) ? 'expired' : ''}">
+                <div class="cert-header">
+                  <span class="cert-type">${cert.type} Health Certificate</span>
+                  <span class="cert-number-badge">${cert.certNumber}</span>
+                </div>
+                <div class="cert-details">
+                  <div class="cert-row">
+                    <span>Issue Date:</span>
+                    <span>${this.formatDate(cert.issueDate)}</span>
+                  </div>
+                  <div class="cert-row">
+                    <span>Expiry Date:</span>
+                    <span class="${this.isExpired(cert.expiryDate) ? 'expired-text' : ''}">${this.formatDate(cert.expiryDate)}</span>
+                  </div>
+                  <div class="cert-row">
+                    <span>Destination:</span>
+                    <span>${cert.destination}</span>
+                  </div>
+                  <div class="cert-row">
+                    <span>Issued By:</span>
+                    <span>${cert.vetName}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        ` : ''}
+
+        <!-- Last Check-In Location -->
+        ${horse.lastCheckIn ? `
+        <div class="detail-section">
+          <h3 class="section-title">📍 Last Check-In Location</h3>
+          <div class="checkin-location-card">
+            <div class="location-header">
+              <div class="location-icon">📍</div>
+              <div class="location-info">
+                <div class="location-name">${horse.lastCheckIn.location}</div>
+                <div class="location-venue">${horse.lastCheckIn.venue}</div>
+              </div>
+            </div>
+            <div class="location-details">
+              <div class="location-row">
+                <span>Date:</span>
+                <span>${this.formatDate(horse.lastCheckIn.date)}</span>
+              </div>
+              <div class="location-row">
+                <span>Time:</span>
+                <span>${horse.lastCheckIn.time}</span>
+              </div>
+              <div class="location-row">
+                <span>Verification Method:</span>
+                <span class="method-badge">${horse.lastCheckIn.method}</span>
+              </div>
+              <div class="location-row">
+                <span>Verified By:</span>
+                <span>${horse.lastCheckIn.verifiedBy}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        ` : `
+        <div class="detail-section">
+          <h3 class="section-title">📍 Last Check-In Location</h3>
+          <div class="no-checkin">
+            <p>No check-in records found for this horse.</p>
+          </div>
+        </div>
+        `}
+
+        <!-- Pedigree -->
+        <div class="detail-section">
+          <h3 class="section-title">🏆 Pedigree</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Sire</div>
+              <div class="info-value mono">${horse.sire}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Dam</div>
+              <div class="info-value mono">${horse.dam}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Breeder</div>
+              <div class="info-value">${horse.breeder}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Current Owner</div>
+              <div class="info-value">${horse.currentOwner}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Certificate -->
+        <div class="detail-section">
+          <h3 class="section-title">📜 Digital Certificate</h3>
+          <div class="qr-code">📱 QR Code</div>
           <div style="text-align: center; margin-top: 16px;">
             <button class="btn btn-primary" onclick="app.downloadCertificate()">📄 Download PDF Certificate</button>
           </div>
         </div>
 
-        <div style="display: flex; gap: 12px; margin-top: 32px; justify-content: center;">
+        <!-- Actions -->
+        <div class="action-buttons">
           <button class="btn btn-primary" onclick="app.showTransferModal(${horse.id})">↗️ Transfer Ownership</button>
           <button class="btn btn-secondary" onclick="app.viewBlockchainHistory(${horse.id})">🔗 Blockchain History</button>
         </div>
       </div>
     `;
+  },
+
+  getVaxStatusLabel(status) {
+    if (status === 'current') return '✓ Current';
+    if (status === 'expiring_soon') return '⚡ Expiring Soon';
+    if (status === 'expired') return '✗ Expired';
+    return status;
+  },
+
+  isExpired(dateStr) {
+    if (!dateStr) return false;
+    return new Date(dateStr) < new Date();
   },
 
   backToDashboard() {
@@ -330,22 +672,35 @@ const app = {
       name: formData.get('name'),
       certNumber: `AQHA-2025-${String(this.state.horses.length + 1).padStart(6, '0')}`,
       microchipId: formData.get('microchip'),
+      lipchipId: formData.get('lipchip') || null,
+      lipchipTemp: null,
+      lipchipBaselineTemp: null,
       birthDate: formData.get('birthDate'),
       color: formData.get('color'),
       markings: formData.get('markings'),
       currentOwner: 'John Smith',
       breeder: 'John Smith',
+      sire: '',
+      dam: '',
       healthStatus: 'expired',
       baselineCreated: false,
-      cogginsDate: '',
-      cogginsStatus: 'Pending',
-      vaccinationsDate: ''
+      coggins: {
+        date: '',
+        status: 'Pending',
+        labName: '',
+        accessionNumber: '',
+        veterinarian: '',
+        expiryDate: ''
+      },
+      vaccinations: [],
+      healthCertificates: [],
+      lastCheckIn: null
     };
 
     this.state.horses.push(newHorse);
     this.closeModal('registerModal');
     this.renderHorsesGrid();
-    alert(`✅ ${newHorse.name} successfully registered!\n\nCertificate: ${newHorse.certNumber}\nMicrochip: ${newHorse.microchipId}`);
+    alert(`✅ ${newHorse.name} successfully registered!\n\nCertificate: ${newHorse.certNumber}\nMicrochip: ${newHorse.microchipId}${newHorse.lipchipId ? `\nLipChip: ${newHorse.lipchipId}` : ''}`);
   },
 
   showTransferModal(horseId) {
@@ -375,7 +730,7 @@ const app = {
   },
 
   downloadCertificate() {
-    alert('📄 Downloading PDF certificate...\n\nIncludes:\n• Horse details\n• QR code for verification\n• Blockchain verification badge\n• Health status');
+    alert('📄 Downloading PDF certificate...\n\nIncludes:\n• Horse details\n• QR code for verification\n• Blockchain verification badge\n• Health status\n• Coggins test results\n• Vaccination records\n• LipChip ID (if applicable)');
   },
 
   viewBlockchainHistory() {
@@ -391,14 +746,21 @@ const app = {
         <div class="checkin-item">
           <div>
             <div style="font-weight: 600;">Princess Fortune</div>
-            <div style="font-size: 12px; color: var(--color-text-secondary);">AQHA-2025-000001 • Created Sep 15, 2025</div>
+            <div style="font-size: 12px; color: var(--color-text-secondary);">AQHA-2025-000001 • LipChip: LC-2025-00001 • Created Sep 15, 2025</div>
           </div>
           <div class="health-status current"><span class="health-dot"></span> Complete</div>
         </div>
         <div class="checkin-item">
           <div>
             <div style="font-weight: 600;">Thunder Bay</div>
-            <div style="font-size: 12px; color: var(--color-text-secondary);">AQHA-2025-000004 • Created Oct 1, 2025</div>
+            <div style="font-size: 12px; color: var(--color-text-secondary);">AQHA-2025-000004 • LipChip: LC-2025-00004 • Created Oct 1, 2025</div>
+          </div>
+          <div class="health-status current"><span class="health-dot"></span> Complete</div>
+        </div>
+        <div class="checkin-item">
+          <div>
+            <div style="font-weight: 600;">Silver Bullet</div>
+            <div style="font-size: 12px; color: var(--color-text-secondary);">AQHA-2025-000005 • LipChip: LC-2025-00005 • Created Aug 20, 2025</div>
           </div>
           <div class="health-status current"><span class="health-dot"></span> Complete</div>
         </div>
@@ -418,11 +780,12 @@ const app = {
 
   renderWorkflowSteps() {
     const steps = [
-      { num: 1, label: 'Microchip' },
+      { num: 1, label: 'Chip IDs' },
       { num: 2, label: 'Photos' },
       { num: 3, label: 'Coggins' },
-      { num: 4, label: 'Sign' },
-      { num: 5, label: 'Submit' }
+      { num: 4, label: 'Vaccines' },
+      { num: 5, label: 'Sign' },
+      { num: 6, label: 'Submit' }
     ];
 
     const container = document.getElementById('workflowSteps');
@@ -440,12 +803,27 @@ const app = {
 
     if (this.state.workflowStep === 1) {
       content.innerHTML = `
-        <div style="max-width: 500px; margin: 0 auto;">
-          <h3 style="margin-bottom: 16px;">Step 1: Enter Microchip ID</h3>
+        <div style="max-width: 600px; margin: 0 auto;">
+          <h3 style="margin-bottom: 16px;">Step 1: Enter Device IDs</h3>
+          <p style="color: var(--color-text-secondary); margin-bottom: 24px;">Enter both the standard microchip ID and LipChip Thermal RFID for comprehensive identification.</p>
+
           <div class="form-group">
-            <label class="form-label">Scan or Enter Microchip ID</label>
+            <label class="form-label">🔖 Standard Microchip ID (15-digit)</label>
             <input type="text" id="microchipInput" class="form-control" placeholder="985112345678901" />
           </div>
+
+          <div class="form-group">
+            <label class="form-label">🌡️ LipChip Thermal RFID ID</label>
+            <input type="text" id="lipchipInput" class="form-control" placeholder="LC-2025-XXXXX" />
+            <small style="color: var(--color-text-secondary);">LipChip is implanted in the horse's lip for <1% migration rate and real-time temperature monitoring.</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">🌡️ LipChip Baseline Temperature (°F)</label>
+            <input type="number" id="lipchipTempInput" class="form-control" placeholder="99.5" step="0.1" min="97" max="103" />
+            <small style="color: var(--color-text-secondary);">Record the horse's normal resting temperature as baseline.</small>
+          </div>
+
           <button class="btn btn-primary" onclick="app.nextStep()" style="width: 100%;">Continue →</button>
         </div>
       `;
@@ -465,8 +843,10 @@ const app = {
       `;
     } else if (this.state.workflowStep === 3) {
       content.innerHTML = `
-        <div style="max-width: 500px; margin: 0 auto;">
+        <div style="max-width: 600px; margin: 0 auto;">
           <h3 style="margin-bottom: 16px;">Step 3: Enter Coggins Test Results</h3>
+          <p style="color: var(--color-text-secondary); margin-bottom: 24px;">Enter the complete Coggins (EIA) test details for official health records.</p>
+
           <div class="form-group">
             <label class="form-label">Test Date</label>
             <input type="date" id="cogginsDate" class="form-control" value="2025-11-01" />
@@ -479,27 +859,63 @@ const app = {
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Laboratory</label>
-            <input type="text" class="form-control" value="State Veterinary Lab" />
+            <label class="form-label">Laboratory Name</label>
+            <input type="text" id="cogginsLab" class="form-control" value="Texas A&M Veterinary Diagnostic Laboratory" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Accession Number</label>
+            <input type="text" id="cogginsAccession" class="form-control" placeholder="COG-2025-XXXXX" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Veterinarian Name</label>
+            <input type="text" id="cogginsVet" class="form-control" placeholder="Dr. Name, DVM" />
           </div>
           <button class="btn btn-primary" onclick="app.nextStep()" style="width: 100%;">Continue →</button>
         </div>
       `;
     } else if (this.state.workflowStep === 4) {
       content.innerHTML = `
-        <div style="max-width: 600px; margin: 0 auto;">
-          <h3 style="margin-bottom: 16px;">Step 4: Digital Signature</h3>
-          <p style="color: var(--color-text-secondary); margin-bottom: 16px;">Sign below to certify the accuracy of this biometric baseline.</p>
-          <div class="signature-pad" onclick="app.signDocument()" id="signaturePad">
-            ${this.state.signatureSigned ? '<div style="font-size: 48px;">✓</div><div>Signed by Dr. Jane Smith</div>' : '<div style="color: var(--color-text-secondary);">Click to sign</div>'}
+        <div style="max-width: 700px; margin: 0 auto;">
+          <h3 style="margin-bottom: 16px;">Step 4: Enter Vaccination Records</h3>
+          <p style="color: var(--color-text-secondary); margin-bottom: 24px;">Record all current vaccinations for the horse's health passport.</p>
+
+          <div class="vaccination-form-grid">
+            <div class="vax-form-item">
+              <label class="form-label">EWT (Eastern/Western/Tetanus)</label>
+              <input type="date" id="vaxEWT" class="form-control" />
+            </div>
+            <div class="vax-form-item">
+              <label class="form-label">West Nile Virus</label>
+              <input type="date" id="vaxWNV" class="form-control" />
+            </div>
+            <div class="vax-form-item">
+              <label class="form-label">Influenza/Rhinopneumonitis</label>
+              <input type="date" id="vaxFluRhino" class="form-control" />
+            </div>
+            <div class="vax-form-item">
+              <label class="form-label">Rabies</label>
+              <input type="date" id="vaxRabies" class="form-control" />
+            </div>
           </div>
-          <button class="btn btn-primary" onclick="app.nextStep()" style="width: 100%; margin-top: 24px;" ${!this.state.signatureSigned ? 'disabled' : ''}>Continue →</button>
+
+          <button class="btn btn-primary" onclick="app.nextStep()" style="width: 100%; margin-top: 24px;">Continue →</button>
         </div>
       `;
     } else if (this.state.workflowStep === 5) {
       content.innerHTML = `
-        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
-          <h3 style="margin-bottom: 16px;">Step 5: Submit to Blockchain</h3>
+        <div style="max-width: 600px; margin: 0 auto;">
+          <h3 style="margin-bottom: 16px;">Step 5: Digital Signature</h3>
+          <p style="color: var(--color-text-secondary); margin-bottom: 16px;">Sign below to certify the accuracy of this biometric baseline and health records.</p>
+          <div class="signature-pad" onclick="app.signDocument()" id="signaturePad">
+            ${this.state.signatureSigned ? '<div style="font-size: 48px;">✓</div><div>Signed by Dr. Jane Smith, DVM</div>' : '<div style="color: var(--color-text-secondary);">Click to sign</div>'}
+          </div>
+          <button class="btn btn-primary" onclick="app.nextStep()" style="width: 100%; margin-top: 24px;" ${!this.state.signatureSigned ? 'disabled' : ''}>Continue →</button>
+        </div>
+      `;
+    } else if (this.state.workflowStep === 6) {
+      content.innerHTML = `
+        <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+          <h3 style="margin-bottom: 16px;">Step 6: Submit to Blockchain</h3>
           <div class="alert alert-success">
             <strong>Ready to submit!</strong><br/>
             All information has been validated and is ready for blockchain verification.
@@ -511,6 +927,14 @@ const app = {
               <span>985112345678901</span>
             </div>
             <div class="result-row">
+              <span>LipChip RFID:</span>
+              <span>LC-2025-00006</span>
+            </div>
+            <div class="result-row">
+              <span>Baseline Temp:</span>
+              <span>99.5°F</span>
+            </div>
+            <div class="result-row">
               <span>Photos:</span>
               <span>4 angles validated ✓</span>
             </div>
@@ -519,8 +943,12 @@ const app = {
               <span>Negative (2025-11-01)</span>
             </div>
             <div class="result-row">
+              <span>Vaccinations:</span>
+              <span>4 recorded ✓</span>
+            </div>
+            <div class="result-row">
               <span>Signed By:</span>
-              <span>Dr. Jane Smith</span>
+              <span>Dr. Jane Smith, DVM</span>
             </div>
           </div>
           <button class="btn btn-success" onclick="app.submitBaseline()" style="width: 100%; font-size: 16px; padding: 16px;">🔗 Submit to Blockchain</button>
@@ -543,8 +971,6 @@ const app = {
 
   uploadPhoto(angle) {
     if (this.state.uploadedPhotos[angle]) return;
-
-    // Simulate upload with validation
     this.state.uploadedPhotos[angle] = true;
     this.renderWorkflowContent();
   },
@@ -566,7 +992,7 @@ const app = {
       <div class="processing-animation">
         <div class="spinner"></div>
         <h3>Submitting to Blockchain...</h3>
-        <p style="color: var(--color-text-secondary);">Creating immutable record</p>
+        <p style="color: var(--color-text-secondary);">Creating immutable record with LipChip pairing</p>
       </div>
     `;
 
@@ -587,7 +1013,11 @@ const app = {
             </div>
             <div class="result-row">
               <span>Timestamp:</span>
-              <span>2025-11-03 05:00:00 UTC</span>
+              <span>2025-11-23 10:30:00 UTC</span>
+            </div>
+            <div class="result-row">
+              <span>LipChip Paired:</span>
+              <span style="color: var(--color-success);">✓ LC-2025-00006</span>
             </div>
             <div class="result-row">
               <span>Gas Used:</span>
@@ -614,6 +1044,7 @@ const app = {
         <div class="event-name">${event.name}</div>
         <div class="event-info">📅 ${event.date}</div>
         <div class="event-info">📍 ${event.location}</div>
+        <div class="event-info">🏟️ ${event.venue}</div>
         <div class="event-info">🐴 ${event.totalRegistered} registered</div>
         <div class="event-info" style="color: var(--color-primary); font-weight: 600;">${event.checkedIn} checked in</div>
       </div>
@@ -656,7 +1087,7 @@ const app = {
           <div class="checkin-item">
             <div>
               <div style="font-weight: 600;">${horse.name}</div>
-              <div style="font-size: 12px; color: var(--color-text-secondary);">${horse.certNumber} • ${horse.result}</div>
+              <div style="font-size: 12px; color: var(--color-text-secondary);">${horse.certNumber} • ${horse.method} • ${horse.result}</div>
             </div>
             <div class="health-status current"><span class="health-dot"></span> Approved</div>
           </div>
@@ -672,13 +1103,179 @@ const app = {
     const content = document.getElementById('verificationContent');
     content.innerHTML = `
       <h2 style="margin-bottom: 24px;">Quick Verification</h2>
-      <div style="max-width: 600px; margin: 0 auto;">
+
+      <!-- Verification Method Selection -->
+      <div class="verification-methods">
+        <h3 style="margin-bottom: 16px;">Select Verification Method</h3>
+        <div class="method-selector">
+          <div class="method-card ${this.state.verificationMethod === 'lipchip' ? 'selected' : ''}" onclick="app.setVerificationMethod('lipchip')">
+            <div class="method-icon">🌡️</div>
+            <div class="method-name">LipChip RFID</div>
+            <div class="method-desc">Instant temp + ID scan</div>
+            <div class="method-badge primary">Recommended</div>
+          </div>
+          <div class="method-card ${this.state.verificationMethod === 'biometric' ? 'selected' : ''}" onclick="app.setVerificationMethod('biometric')">
+            <div class="method-icon">📷</div>
+            <div class="method-name">Biometric Scan</div>
+            <div class="method-desc">Nose print photo match</div>
+          </div>
+          <div class="method-card ${this.state.verificationMethod === 'manual' ? 'selected' : ''}" onclick="app.setVerificationMethod('manual')">
+            <div class="method-icon">📋</div>
+            <div class="method-name">Manual Entry</div>
+            <div class="method-desc">Certificate number lookup</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scan Area -->
+      <div style="max-width: 600px; margin: 32px auto 0;">
+        ${this.renderVerificationInput()}
+      </div>
+    `;
+  },
+
+  setVerificationMethod(method) {
+    this.state.verificationMethod = method;
+    this.startQuickVerification();
+  },
+
+  renderVerificationInput() {
+    if (this.state.verificationMethod === 'lipchip') {
+      return `
+        <div class="scan-area lipchip-scan">
+          <div class="scan-icon">🌡️</div>
+          <div class="scan-title">LipChip RFID Scanner Ready</div>
+          <div class="scan-desc">Hold scanner near horse's lip to read LipChip</div>
+          <div class="scan-benefits">
+            <span>✓ Instant ID verification</span>
+            <span>✓ Real-time temperature</span>
+            <span>✓ Health alert detection</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="app.simulateLipChipScan()" style="width: 100%; margin-top: 24px; padding: 16px; font-size: 16px;">🌡️ Simulate LipChip Scan</button>
+      `;
+    } else if (this.state.verificationMethod === 'biometric') {
+      return `
         <div class="photo-upload" onclick="app.simulateNosePhotoUpload()" style="height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
           <div class="upload-icon" style="font-size: 64px;">📸</div>
           <div class="upload-label" style="font-size: 18px; margin-top: 16px;">Upload Horse Nose Photo</div>
           <div style="font-size: 14px; color: var(--color-text-secondary); margin-top: 8px;">or drag and drop</div>
         </div>
         <button class="btn btn-primary" onclick="app.simulateNosePhotoUpload()" style="width: 100%; margin-top: 24px;">📷 Simulate Photo Capture</button>
+      `;
+    } else {
+      return `
+        <div class="form-group">
+          <label class="form-label">Enter Certificate Number</label>
+          <input type="text" id="manualCertInput" class="form-control" placeholder="AQHA-2025-000001" style="font-size: 18px; padding: 16px;" />
+        </div>
+        <button class="btn btn-primary" onclick="app.verifyManualEntry()" style="width: 100%; margin-top: 16px;">🔍 Verify Certificate</button>
+      `;
+    }
+  },
+
+  simulateLipChipScan() {
+    const content = document.getElementById('verificationContent');
+    content.innerHTML = `
+      <div class="processing-animation">
+        <div class="spinner"></div>
+        <h3>Scanning LipChip RFID...</h3>
+        <p style="color: var(--color-text-secondary);">Reading ID and temperature</p>
+      </div>
+    `;
+
+    setTimeout(() => {
+      // Randomly select a horse with LipChip
+      const horsesWithLipChip = this.state.horses.filter(h => h.lipchipId);
+      const horse = horsesWithLipChip[Math.floor(Math.random() * horsesWithLipChip.length)];
+      this.showLipChipVerificationResult(horse);
+    }, 1500);
+  },
+
+  showLipChipVerificationResult(horse) {
+    const content = document.getElementById('verificationContent');
+    const tempStatus = this.getTempStatus(horse);
+    const tempAlert = tempStatus === 'alert' || tempStatus === 'elevated';
+
+    content.innerHTML = `
+      <div class="verification-result">
+        <div class="result-icon ${tempAlert ? 'warning' : 'success'}">${tempAlert ? '⚠️' : '✓'}</div>
+        <div class="result-title" style="color: var(--color-${tempAlert ? 'warning' : 'success'});">${tempAlert ? 'Identity Verified - Temperature Alert' : 'Identity Verified'}</div>
+        <div class="result-confidence">LipChip Match: 100% | Biometric: 98.7%</div>
+
+        <!-- Temperature Reading -->
+        <div class="lipchip-result-card ${this.getTempStatusClass(tempStatus)}">
+          <div class="lipchip-temp-display">
+            <div class="temp-value">${horse.lipchipTemp}°F</div>
+            <div class="temp-label">Current Temperature</div>
+          </div>
+          <div class="temp-comparison">
+            <div class="temp-row">
+              <span>Baseline:</span>
+              <span>${horse.lipchipBaselineTemp}°F</span>
+            </div>
+            <div class="temp-row">
+              <span>Variance:</span>
+              <span class="${this.getTempStatusClass(tempStatus)}">${(horse.lipchipTemp - horse.lipchipBaselineTemp).toFixed(1)}°F</span>
+            </div>
+            <div class="temp-row">
+              <span>Status:</span>
+              <span class="thermal-status ${this.getTempStatusClass(tempStatus)}">${this.getTempStatusLabel(tempStatus)}</span>
+            </div>
+          </div>
+        </div>
+
+        ${tempAlert ? `
+        <div class="thermal-alert" style="margin: 16px 0;">
+          ⚠️ Temperature is ${tempStatus === 'alert' ? 'significantly' : 'slightly'} elevated from baseline. ${tempStatus === 'alert' ? 'Recommend veterinary examination before event participation.' : 'Monitor closely during event.'}
+        </div>
+        ` : ''}
+
+        <div class="result-details">
+          <div class="result-row">
+            <span>Horse Name:</span>
+            <span style="font-weight: 600;">${horse.name}</span>
+          </div>
+          <div class="result-row">
+            <span>Certificate:</span>
+            <span>${horse.certNumber}</span>
+          </div>
+          <div class="result-row">
+            <span>LipChip ID:</span>
+            <span class="lipchip-badge">${horse.lipchipId}</span>
+          </div>
+          <div class="result-row">
+            <span>Microchip ID:</span>
+            <span style="font-family: monospace;">${horse.microchipId}</span>
+          </div>
+          <div class="result-row">
+            <span>Owner:</span>
+            <span>${horse.currentOwner}</span>
+          </div>
+          <div class="result-row">
+            <span>Health Status:</span>
+            <span class="health-status ${this.getHealthStatusClass(horse.healthStatus)}" style="display: inline-flex;"><span class="health-dot"></span> ${this.getHealthStatusLabel(horse.healthStatus)}</span>
+          </div>
+          <div class="result-row">
+            <span>Coggins Test:</span>
+            <span style="color: ${horse.coggins.status === 'Negative' ? 'var(--color-success)' : 'var(--color-error)'};">
+              ${horse.coggins.status === 'Negative' ? '✓' : '✗'} ${horse.coggins.status} (${this.formatDate(horse.coggins.date)})
+            </span>
+          </div>
+          <div class="result-row">
+            <span>Vaccinations:</span>
+            <span style="color: var(--color-success);">✓ ${horse.vaccinations.filter(v => v.status === 'current').length}/${horse.vaccinations.length} Current</span>
+          </div>
+          ${horse.lastCheckIn ? `
+          <div class="result-row">
+            <span>Last Check-In:</span>
+            <span>${horse.lastCheckIn.location} (${this.formatDate(horse.lastCheckIn.date)})</span>
+          </div>
+          ` : ''}
+        </div>
+
+        <button class="btn btn-success" onclick="app.approveEntry('${horse.name}', '${horse.certNumber}', 'LipChip RFID', 'success')" style="width: 100%; margin-top: 24px; font-size: 18px; padding: 16px;">${tempAlert ? '⚠️ Override & Approve' : '✓ Approve Entry'}</button>
+        <button class="btn btn-secondary" onclick="app.startQuickVerification()" style="width: 100%; margin-top: 12px;">← Scan Another Horse</button>
       </div>
     `;
   },
@@ -693,13 +1290,70 @@ const app = {
       </div>
     `;
 
-    // Randomly select outcome
     const outcomes = ['success', 'partial', 'failed'];
     const outcome = outcomes[Math.floor(Math.random() * outcomes.length)];
 
     setTimeout(() => {
       this.showVerificationResult(outcome);
     }, 2000);
+  },
+
+  verifyManualEntry() {
+    const certNumber = document.getElementById('manualCertInput').value.trim().toUpperCase();
+    if (!certNumber) {
+      alert('Please enter a certificate number');
+      return;
+    }
+
+    const horse = this.state.horses.find(h => h.certNumber === certNumber);
+    if (horse) {
+      this.showManualVerificationResult(horse);
+    } else {
+      this.showVerificationResult('failed');
+    }
+  },
+
+  showManualVerificationResult(horse) {
+    const content = document.getElementById('verificationContent');
+    content.innerHTML = `
+      <div class="verification-result">
+        <div class="result-icon success">✓</div>
+        <div class="result-title" style="color: var(--color-success);">Certificate Verified</div>
+        <div class="result-confidence">Manual Entry - Recommend Biometric Confirmation</div>
+        <div class="result-details">
+          <div class="result-row">
+            <span>Horse Name:</span>
+            <span style="font-weight: 600;">${horse.name}</span>
+          </div>
+          <div class="result-row">
+            <span>Certificate:</span>
+            <span>${horse.certNumber}</span>
+          </div>
+          <div class="result-row">
+            <span>Owner:</span>
+            <span>${horse.currentOwner}</span>
+          </div>
+          <div class="result-row">
+            <span>Health Status:</span>
+            <span class="health-status ${this.getHealthStatusClass(horse.healthStatus)}" style="display: inline-flex;"><span class="health-dot"></span> ${this.getHealthStatusLabel(horse.healthStatus)}</span>
+          </div>
+          <div class="result-row">
+            <span>Coggins Test:</span>
+            <span style="color: ${horse.coggins.status === 'Negative' ? 'var(--color-success)' : 'var(--color-error)'};">
+              ${horse.coggins.status === 'Negative' ? '✓' : '✗'} ${horse.coggins.status} (${this.formatDate(horse.coggins.date)})
+            </span>
+          </div>
+          ${horse.lastCheckIn ? `
+          <div class="result-row">
+            <span>Last Check-In:</span>
+            <span>${horse.lastCheckIn.location} (${this.formatDate(horse.lastCheckIn.date)})</span>
+          </div>
+          ` : ''}
+        </div>
+        <button class="btn btn-success" onclick="app.approveEntry('${horse.name}', '${horse.certNumber}', 'Manual Entry', 'success')" style="width: 100%; margin-top: 24px; font-size: 18px; padding: 16px;">✓ Approve Entry</button>
+        <button class="btn btn-secondary" onclick="app.startQuickVerification()" style="width: 100%; margin-top: 12px;">← Scan Another Horse</button>
+      </div>
+    `;
   },
 
   showVerificationResult(outcome) {
@@ -727,18 +1381,24 @@ const app = {
             </div>
             <div class="result-row">
               <span>Health Status:</span>
-              <span class="health-status current" style="display: inline-flex;"><span class="health-dot"></span> Current</span>
+              <span class="health-status ${this.getHealthStatusClass(horse.healthStatus)}" style="display: inline-flex;"><span class="health-dot"></span> ${this.getHealthStatusLabel(horse.healthStatus)}</span>
             </div>
             <div class="result-row">
               <span>Coggins Test:</span>
-              <span style="color: var(--color-success);">✓ Negative (${this.formatDate(horse.cogginsDate)})</span>
+              <span style="color: var(--color-success);">✓ ${horse.coggins.status} (${this.formatDate(horse.coggins.date)})</span>
             </div>
             <div class="result-row">
               <span>Vaccinations:</span>
               <span style="color: var(--color-success);">✓ Current</span>
             </div>
+            ${horse.lastCheckIn ? `
+            <div class="result-row">
+              <span>Last Check-In:</span>
+              <span>${horse.lastCheckIn.location}</span>
+            </div>
+            ` : ''}
           </div>
-          <button class="btn btn-success" onclick="app.approveEntry('${horse.name}', '${horse.certNumber}', 'success')" style="width: 100%; margin-top: 24px; font-size: 18px; padding: 16px;">✓ Approve Entry</button>
+          <button class="btn btn-success" onclick="app.approveEntry('${horse.name}', '${horse.certNumber}', 'Biometric Scan', 'success')" style="width: 100%; margin-top: 24px; font-size: 18px; padding: 16px;">✓ Approve Entry</button>
           <button class="btn btn-secondary" onclick="app.startQuickVerification()" style="width: 100%; margin-top: 12px;">← Scan Another Horse</button>
         </div>
       `;
@@ -754,7 +1414,7 @@ const app = {
               <ul style="margin: 0; padding-left: 20px;">
                 <li>Photo quality below optimal threshold</li>
                 <li>Partial nose print match (92.3%)</li>
-                <li>Recommend additional verification</li>
+                <li>Recommend LipChip scan for confirmation</li>
               </ul>
             </div>
             <div class="result-row">
@@ -767,10 +1427,10 @@ const app = {
             </div>
           </div>
           <div style="display: flex; gap: 12px; margin-top: 24px;">
-            <button class="btn btn-warning" onclick="app.approveEntry('Midnight Runner', 'AQHA-2025-000002', 'override')" style="flex: 1;">✓ Override & Approve</button>
+            <button class="btn btn-warning" onclick="app.approveEntry('Midnight Runner', 'AQHA-2025-000002', 'Biometric Override', 'override')" style="flex: 1;">✓ Override & Approve</button>
             <button class="btn btn-danger" onclick="app.denyEntry()" style="flex: 1;">✗ Deny Entry</button>
           </div>
-          <button class="btn btn-secondary" onclick="app.startQuickVerification()" style="width: 100%; margin-top: 12px;">← Scan Another Horse</button>
+          <button class="btn btn-secondary" onclick="app.startQuickVerification()" style="width: 100%; margin-top: 12px;">← Try Different Method</button>
         </div>
       `;
     } else {
@@ -793,18 +1453,31 @@ const app = {
             <button class="btn btn-secondary" onclick="alert('Contact information sent to owner')" style="flex: 1;">📧 Contact Owner</button>
             <button class="btn btn-danger" onclick="app.denyEntry()" style="flex: 1;">✗ Deny Entry</button>
           </div>
-          <button class="btn btn-secondary" onclick="app.startQuickVerification()" style="width: 100%; margin-top: 12px;">← Scan Another Horse</button>
+          <button class="btn btn-secondary" onclick="app.startQuickVerification()" style="width: 100%; margin-top: 12px;">← Try Different Method</button>
         </div>
       `;
     }
   },
 
-  approveEntry(horseName, certNumber, result) {
-    this.state.checkedInHorses.push({ name: horseName, certNumber, result });
+  approveEntry(horseName, certNumber, method, result) {
+    this.state.checkedInHorses.push({ name: horseName, certNumber, method, result });
     if (this.state.selectedEvent) {
       this.state.selectedEvent.checkedIn++;
+
+      // Update horse's last check-in location
+      const horse = this.state.horses.find(h => h.certNumber === certNumber);
+      if (horse) {
+        horse.lastCheckIn = {
+          location: this.state.selectedEvent.name,
+          venue: `${this.state.selectedEvent.venue}, ${this.state.selectedEvent.location}`,
+          date: new Date().toISOString().split('T')[0],
+          time: new Date().toTimeString().split(' ')[0],
+          method: method,
+          verifiedBy: 'Current User'
+        };
+      }
     }
-    alert(`✅ Entry Approved!\n\n${horseName} (${certNumber}) has been checked in.`);
+    alert(`✅ Entry Approved!\n\n${horseName} (${certNumber}) has been checked in.\nMethod: ${method}\nLocation: ${this.state.selectedEvent?.name || 'Event'}`);
     this.backToEventDashboard();
   },
 
@@ -845,6 +1518,8 @@ const app = {
       return;
     }
 
+    const tempStatus = this.getTempStatus(horse);
+
     result.innerHTML = `
       <div style="background: var(--color-surface); border: 2px solid var(--color-success); border-radius: var(--radius-lg); padding: 32px;">
         <div style="text-align: center; margin-bottom: 32px;">
@@ -865,6 +1540,18 @@ const app = {
             <span>Microchip ID:</span>
             <span style="font-family: monospace;">${horse.microchipId}</span>
           </div>
+          ${horse.lipchipId ? `
+          <div class="result-row">
+            <span>LipChip RFID:</span>
+            <span class="lipchip-badge">${horse.lipchipId}</span>
+          </div>
+          ${horse.lipchipTemp ? `
+          <div class="result-row">
+            <span>Current Temperature:</span>
+            <span class="${this.getTempStatusClass(tempStatus)}">${horse.lipchipTemp}°F (${this.getTempStatusLabel(tempStatus)})</span>
+          </div>
+          ` : ''}
+          ` : ''}
           <div class="result-row">
             <span>Current Owner:</span>
             <span style="font-weight: 600;">${horse.currentOwner}</span>
@@ -886,6 +1573,52 @@ const app = {
             <span class="health-status ${this.getHealthStatusClass(horse.healthStatus)}" style="display: inline-flex;"><span class="health-dot"></span> ${this.getHealthStatusLabel(horse.healthStatus)}</span>
           </div>
         </div>
+
+        <!-- Coggins & Health Summary -->
+        <div style="background: var(--color-bg-1); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px;">
+          <h4 style="margin-bottom: 16px;">🧪 Coggins Test (EIA)</h4>
+          <div class="result-row">
+            <span>Status:</span>
+            <span style="color: ${horse.coggins.status === 'Negative' ? 'var(--color-success)' : 'var(--color-error)'}; font-weight: 600;">
+              ${horse.coggins.status === 'Negative' ? '✓' : '✗'} ${horse.coggins.status}
+            </span>
+          </div>
+          <div class="result-row">
+            <span>Test Date:</span>
+            <span>${this.formatDate(horse.coggins.date)}</span>
+          </div>
+          <div class="result-row">
+            <span>Laboratory:</span>
+            <span>${horse.coggins.labName}</span>
+          </div>
+          <div class="result-row">
+            <span>Accession #:</span>
+            <span style="font-family: monospace;">${horse.coggins.accessionNumber}</span>
+          </div>
+        </div>
+
+        <!-- Last Check-In -->
+        ${horse.lastCheckIn ? `
+        <div style="background: var(--color-bg-1); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px;">
+          <h4 style="margin-bottom: 16px;">📍 Last Check-In Location</h4>
+          <div class="result-row">
+            <span>Event:</span>
+            <span style="font-weight: 600;">${horse.lastCheckIn.location}</span>
+          </div>
+          <div class="result-row">
+            <span>Venue:</span>
+            <span>${horse.lastCheckIn.venue}</span>
+          </div>
+          <div class="result-row">
+            <span>Date & Time:</span>
+            <span>${this.formatDate(horse.lastCheckIn.date)} at ${horse.lastCheckIn.time}</span>
+          </div>
+          <div class="result-row">
+            <span>Verification Method:</span>
+            <span class="method-badge">${horse.lastCheckIn.method}</span>
+          </div>
+        </div>
+        ` : ''}
 
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;">
           <div style="text-align: center; padding: 16px; background: var(--color-bg-3); border-radius: var(--radius-base);">

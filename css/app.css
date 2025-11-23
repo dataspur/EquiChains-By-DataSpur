@@ -1511,6 +1511,653 @@ select.form-control {
   color: var(--aqha-blue-dark);
 }
 
+/* ========================================
+   LIPCHIP RFID & ADVANCED HEALTH FEATURES
+   ======================================== */
+
+/* LipChip Badge */
+.lipchip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+  color: white;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-mono);
+}
+
+/* Temperature Status Classes */
+.temp-normal {
+  color: var(--color-success);
+}
+
+.temp-elevated {
+  color: var(--color-warning);
+}
+
+.temp-alert {
+  color: var(--color-error);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Horse Detail Card */
+.horse-detail-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: var(--space-24);
+  padding-bottom: var(--space-24);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.detail-header h2 {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--space-8);
+}
+
+.cert-number {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+/* Detail Sections */
+.detail-section {
+  margin-bottom: var(--space-32);
+  padding-bottom: var(--space-24);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.detail-section:last-of-type {
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-16);
+  color: var(--color-text);
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-16);
+}
+
+.info-item {
+  background: var(--color-bg-1);
+  padding: var(--space-12);
+  border-radius: var(--radius-base);
+}
+
+.info-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-4);
+}
+
+.info-value {
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.info-value.mono {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+/* LipChip Section */
+.lipchip-section {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(8, 145, 178, 0.05));
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  margin: var(--space-24) 0;
+}
+
+/* Thermal Monitor */
+.thermal-monitor {
+  display: flex;
+  gap: var(--space-24);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.thermal-reading {
+  text-align: center;
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  min-width: 150px;
+}
+
+.thermal-reading.temp-normal {
+  background: rgba(var(--color-success-rgb), 0.15);
+  border: 2px solid var(--color-success);
+}
+
+.thermal-reading.temp-elevated {
+  background: rgba(var(--color-warning-rgb), 0.15);
+  border: 2px solid var(--color-warning);
+}
+
+.thermal-reading.temp-alert {
+  background: rgba(var(--color-error-rgb), 0.15);
+  border: 2px solid var(--color-error);
+}
+
+.thermal-value {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.thermal-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-8);
+}
+
+.thermal-info {
+  flex: 1;
+}
+
+.thermal-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.thermal-row:last-child {
+  border-bottom: none;
+}
+
+.thermal-status {
+  font-weight: var(--font-weight-semibold);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-base);
+}
+
+.thermal-status.temp-normal {
+  background: rgba(var(--color-success-rgb), 0.15);
+}
+
+.thermal-status.temp-elevated {
+  background: rgba(var(--color-warning-rgb), 0.15);
+}
+
+.thermal-status.temp-alert {
+  background: rgba(var(--color-error-rgb), 0.15);
+}
+
+.thermal-alert {
+  background: rgba(var(--color-error-rgb), 0.1);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  color: var(--color-error);
+  margin-top: var(--space-16);
+}
+
+/* Coggins Card */
+.coggins-card {
+  background: var(--color-bg-1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  border: 1px solid var(--color-card-border);
+}
+
+.coggins-card.expired {
+  border-color: var(--color-error);
+  background: rgba(var(--color-error-rgb), 0.05);
+}
+
+.coggins-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-16);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-base);
+}
+
+.coggins-status.negative {
+  background: rgba(var(--color-success-rgb), 0.15);
+  color: var(--color-success);
+}
+
+.coggins-status.positive {
+  background: rgba(var(--color-error-rgb), 0.15);
+  color: var(--color-error);
+}
+
+.coggins-details {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.coggins-row {
+  display: flex;
+  gap: var(--space-16);
+  font-size: var(--font-size-sm);
+}
+
+.coggins-label {
+  width: 120px;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.expired-text {
+  color: var(--color-error);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Vaccination Grid */
+.vaccination-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-16);
+}
+
+.vaccination-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-16);
+}
+
+.vaccination-card.current {
+  border-left: 4px solid var(--color-success);
+}
+
+.vaccination-card.expiring_soon {
+  border-left: 4px solid var(--color-warning);
+}
+
+.vaccination-card.expired {
+  border-left: 4px solid var(--color-error);
+  background: rgba(var(--color-error-rgb), 0.03);
+}
+
+.vax-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: var(--space-12);
+  gap: var(--space-8);
+}
+
+.vax-type {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  flex: 1;
+}
+
+.vax-status {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.vax-status.current {
+  background: rgba(var(--color-success-rgb), 0.15);
+  color: var(--color-success);
+}
+
+.vax-status.expiring_soon {
+  background: rgba(var(--color-warning-rgb), 0.15);
+  color: var(--color-warning);
+}
+
+.vax-status.expired {
+  background: rgba(var(--color-error-rgb), 0.15);
+  color: var(--color-error);
+}
+
+.vax-details {
+  font-size: var(--font-size-sm);
+}
+
+.vax-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+}
+
+.vaccination-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-16);
+}
+
+.vax-form-item {
+  background: var(--color-bg-1);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+}
+
+/* Health Certificates */
+.certificates-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.certificate-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-16);
+}
+
+.certificate-item.expired {
+  border-color: var(--color-error);
+  background: rgba(var(--color-error-rgb), 0.03);
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-12);
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.cert-type {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.cert-number-badge {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  padding: var(--space-4) var(--space-8);
+  background: var(--color-bg-1);
+  border-radius: var(--radius-base);
+  color: var(--color-text-secondary);
+}
+
+.cert-details {
+  font-size: var(--font-size-sm);
+}
+
+.cert-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cert-row:last-child {
+  border-bottom: none;
+}
+
+/* Check-In Location Card */
+.checkin-location-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+}
+
+.location-header {
+  display: flex;
+  gap: var(--space-16);
+  align-items: flex-start;
+  margin-bottom: var(--space-16);
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.location-icon {
+  font-size: 32px;
+  background: var(--color-bg-1);
+  padding: var(--space-12);
+  border-radius: var(--radius-base);
+}
+
+.location-info {
+  flex: 1;
+}
+
+.location-name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.location-venue {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.location-details {
+  font-size: var(--font-size-sm);
+}
+
+.location-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.location-row:last-child {
+  border-bottom: none;
+}
+
+.method-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
+  background: linear-gradient(135deg, var(--aqha-blue), var(--aqha-blue-dark));
+  color: white;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.no-checkin {
+  background: var(--color-bg-1);
+  padding: var(--space-24);
+  border-radius: var(--radius-base);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: var(--space-12);
+  justify-content: center;
+  margin-top: var(--space-32);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Verification Methods */
+.verification-methods {
+  margin-bottom: var(--space-32);
+}
+
+.method-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-16);
+}
+
+.method-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  position: relative;
+}
+
+.method-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.method-card.selected {
+  border-color: var(--color-primary);
+  background: var(--color-bg-1);
+}
+
+.method-icon {
+  font-size: 40px;
+  margin-bottom: var(--space-12);
+}
+
+.method-name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.method-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.method-badge {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  font-size: var(--font-size-xs);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-full);
+}
+
+.method-badge.primary {
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+  color: white;
+}
+
+/* Scan Area */
+.scan-area {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  text-align: center;
+  background: var(--color-bg-1);
+}
+
+.scan-area.lipchip-scan {
+  border-color: #06b6d4;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(8, 145, 178, 0.05));
+}
+
+.scan-icon {
+  font-size: 64px;
+  margin-bottom: var(--space-16);
+}
+
+.scan-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+.scan-desc {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-16);
+}
+
+.scan-benefits {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+}
+
+/* LipChip Result Card */
+.lipchip-result-card {
+  display: flex;
+  gap: var(--space-24);
+  align-items: center;
+  padding: var(--space-20);
+  border-radius: var(--radius-lg);
+  margin: var(--space-24) 0;
+  flex-wrap: wrap;
+}
+
+.lipchip-result-card.temp-normal {
+  background: rgba(var(--color-success-rgb), 0.1);
+  border: 2px solid var(--color-success);
+}
+
+.lipchip-result-card.temp-elevated {
+  background: rgba(var(--color-warning-rgb), 0.1);
+  border: 2px solid var(--color-warning);
+}
+
+.lipchip-result-card.temp-alert {
+  background: rgba(var(--color-error-rgb), 0.1);
+  border: 2px solid var(--color-error);
+}
+
+.lipchip-temp-display {
+  text-align: center;
+  padding: var(--space-16);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-base);
+  min-width: 120px;
+}
+
+.temp-value {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.temp-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-4);
+}
+
+.temp-comparison {
+  flex: 1;
+  min-width: 200px;
+}
+
+.temp-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-6) 0;
+  font-size: var(--font-size-sm);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .header-content {

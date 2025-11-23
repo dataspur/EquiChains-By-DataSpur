@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EquiChain - Blockchain Horse Registration</title>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <h1>EquiChain</h1>
+          <p class="tagline">Blockchain-Powered Horse Registration</p>
+        </div>
+        <div class="header-actions">
+          <nav id="roleNav" class="role-nav"></nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Welcome View -->
+      <div id="welcomeView" class="view active">
+        <div class="welcome-hero">
+          <h2>Welcome to EquiChain</h2>
+          <p class="hero-subtitle">The future of equine registration, verification, and health management</p>
+        </div>
+
+        <div class="role-cards">
+          <div class="role-card" onclick="app.selectRole('breeder')">
+            <div class="role-icon">🐎</div>
+            <h3>Breeder / Owner</h3>
+            <p>Register horses, manage certificates, and transfer ownership</p>
+          </div>
+          <div class="role-card" onclick="app.selectRole('vet')">
+            <div class="role-icon">🩺</div>
+            <h3>Veterinarian</h3>
+            <p>Create biometric baselines and certify health records</p>
+          </div>
+          <div class="role-card" onclick="app.selectRole('facility')">
+            <div class="role-icon">🏟️</div>
+            <h3>Facility Manager</h3>
+            <p>Verify horses at events and manage check-ins</p>
+          </div>
+          <div class="role-card" onclick="app.selectRole('public')">
+            <div class="role-icon">🔍</div>
+            <h3>Public Verification</h3>
+            <p>Verify any horse certificate using blockchain</p>
+          </div>
+        </div>
+
+        <div class="how-it-works">
+          <h3>How It Works</h3>
+          <div class="workflow-steps">
+            <div class="workflow-step">
+              <div class="step-number">1</div>
+              <h4>Register</h4>
+              <p>Breeder registers foal with microchip and basic info</p>
+            </div>
+            <div class="workflow-step">
+              <div class="step-number">2</div>
+              <h4>Baseline</h4>
+              <p>Vet creates biometric baseline with nose print photos</p>
+            </div>
+            <div class="workflow-step">
+              <div class="step-number">3</div>
+              <h4>Verify</h4>
+              <p>AI-powered verification at events and sales</p>
+            </div>
+            <div class="workflow-step">
+              <div class="step-number">4</div>
+              <h4>Transfer</h4>
+              <p>Secure ownership transfers recorded on blockchain</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-section">
+          <h3>Platform Metrics</h3>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-value">125,000+</div>
+              <div class="metric-label">Horses Registered</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">98.7%</div>
+              <div class="metric-label">Verification Accuracy</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">2,500+</div>
+              <div class="metric-label">Events Supported</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">45,000+</div>
+              <div class="metric-label">Transfers Processed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonials-section">
+          <h3>What People Are Saying</h3>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"EquiChain has revolutionized how we manage our breeding program. The biometric verification gives buyers confidence in every transaction."</p>
+              <div class="testimonial-author">
+                <strong>Sarah Johnson</strong>
+                <span>Quarter Horse Breeder, TX</span>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"As a show veterinarian, the baseline creation process is intuitive and the AI quality checks ensure consistent results every time."</p>
+              <div class="testimonial-author">
+                <strong>Dr. Michael Chen</strong>
+                <span>Equine Veterinarian, OK</span>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"Event check-ins that used to take 30 minutes now take under 2 minutes. The blockchain verification eliminates any doubt about horse identity."</p>
+              <div class="testimonial-author">
+                <strong>Lisa Martinez</strong>
+                <span>Event Director, AQHA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breeder View -->
+      <div id="breederView" class="view">
+        <div id="breederDashboard">
+          <div class="dashboard-header">
+            <h2>My Horses</h2>
+            <button class="btn btn-primary" onclick="app.showRegisterForm()">+ Register New Horse</button>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <div class="stat-value">5</div>
+              <div class="stat-label">Total Horses</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">4</div>
+              <div class="stat-label">With Baseline</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">3</div>
+              <div class="stat-label">Health Current</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">2</div>
+              <div class="stat-label">Active Transfers</div>
+            </div>
+          </div>
+
+          <div id="horsesGrid" class="horses-grid"></div>
+        </div>
+
+        <div id="horseDetail" style="display: none;">
+          <button class="btn btn-secondary" onclick="app.backToDashboard()" style="margin-bottom: 24px;">← Back to Dashboard</button>
+          <div id="horseDetailContent"></div>
+        </div>
+      </div>
+
+      <!-- Veterinarian View -->
+      <div id="vetView" class="view">
+        <div id="vetDashboard">
+          <div class="dashboard-header">
+            <h2>Veterinarian Dashboard</h2>
+            <button class="btn btn-primary" onclick="app.startBaselineWorkflow()">+ Create New Baseline</button>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <div class="stat-value">127</div>
+              <div class="stat-label">Baselines Created</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">98.2%</div>
+              <div class="stat-label">Quality Score</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">15</div>
+              <div class="stat-label">Pending Reviews</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">3</div>
+              <div class="stat-label">Today's Queue</div>
+            </div>
+          </div>
+
+          <div id="baselineHistory"></div>
+        </div>
+
+        <div id="baselineWorkflow" style="display: none;">
+          <button class="btn btn-secondary" onclick="app.cancelWorkflow()" style="margin-bottom: 24px;">← Cancel</button>
+          <div class="workflow-header" id="workflowSteps"></div>
+          <div id="workflowContent"></div>
+        </div>
+      </div>
+
+      <!-- Facility View -->
+      <div id="facilityView" class="view">
+        <div id="facilityDashboard">
+          <div class="dashboard-header">
+            <h2>Event Management</h2>
+          </div>
+
+          <h3 style="margin-bottom: 16px;">Select Event</h3>
+          <div id="eventSelector" class="event-selector"></div>
+
+          <div id="eventDashboard" style="display: none;">
+            <div id="eventStats" class="dashboard-stats"></div>
+
+            <div style="display: flex; gap: 16px; margin-bottom: 32px;">
+              <button class="btn btn-primary" onclick="app.startQuickVerification()" style="flex: 1;">📷 Quick Verification</button>
+              <button class="btn btn-secondary" style="flex: 1;">📋 View Full Roster</button>
+            </div>
+
+            <div id="checkinList"></div>
+          </div>
+        </div>
+
+        <div id="verificationWorkflow" style="display: none;">
+          <button class="btn btn-secondary" onclick="app.backToEventDashboard()" style="margin-bottom: 24px;">← Back to Dashboard</button>
+          <div id="verificationContent"></div>
+        </div>
+      </div>
+
+      <!-- Public View -->
+      <div id="publicView" class="view">
+        <div class="verify-section">
+          <h2 style="margin-bottom: 24px;">Public Certificate Verification</h2>
+          <p class="helper-text">Enter a certificate number or scan a QR code to verify any horse in the EquiChain registry.</p>
+
+          <div class="verify-input-group">
+            <input type="text" id="publicCertInput" class="form-control" placeholder="Enter certificate number (e.g., AQHA-2025-000001)" />
+            <button class="btn btn-primary" onclick="app.verifyPublicCert()">Verify</button>
+          </div>
+
+          <button class="btn btn-secondary" onclick="app.simulateQRScan()">📷 Scan QR Code</button>
+        </div>
+
+        <div id="publicVerificationResult"></div>
+
+        <div class="info-section" style="margin-top: 48px;">
+          <h4>About EquiChain Verification</h4>
+          <ul>
+            <li>All records are stored on blockchain for immutability</li>
+            <li>Biometric nose prints provide unique identification</li>
+            <li>Health records are updated in real-time</li>
+            <li>Ownership history is fully transparent</li>
+          </ul>
+
+          <div class="contact-info">
+            <h4>Need Help?</h4>
+            <p>Email: support@equichain.com</p>
+            <p>Phone: 1-800-EQUI-CHAIN</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Register New Horse</h3>
+        <button class="modal-close" onclick="app.closeModal('registerModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm" onsubmit="app.submitRegistration(event)">
+          <div class="form-group">
+            <label class="form-label">Horse Name *</label>
+            <input type="text" name="name" class="form-control" required placeholder="Enter horse name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Microchip ID *</label>
+            <input type="text" name="microchip" class="form-control" required placeholder="15-digit microchip number" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Birth Date *</label>
+            <input type="date" name="birthDate" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Color *</label>
+            <select name="color" class="form-control" required>
+              <option value="">Select color</option>
+              <option value="Sorrel">Sorrel</option>
+              <option value="Bay">Bay</option>
+              <option value="Black">Black</option>
+              <option value="Chestnut">Chestnut</option>
+              <option value="Palomino">Palomino</option>
+              <option value="Gray">Gray</option>
+              <option value="Buckskin">Buckskin</option>
+              <option value="Dun">Dun</option>
+              <option value="Roan">Roan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Markings</label>
+            <textarea name="markings" class="form-control" rows="2" placeholder="Describe any markings"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="app.closeModal('registerModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Register Horse</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transfer Modal -->
+  <div id="transferModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Transfer Ownership</h3>
+        <button class="modal-close" onclick="app.closeModal('transferModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="transferHorseInfo" class="alert alert-info" style="margin-bottom: 20px;"></div>
+        <form id="transferForm" onsubmit="app.submitTransfer(event)">
+          <div class="form-group">
+            <label class="form-label">New Owner Name *</label>
+            <input type="text" name="newOwner" class="form-control" required placeholder="Enter new owner's full name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">New Owner Email *</label>
+            <input type="email" name="newOwnerEmail" class="form-control" required placeholder="Enter new owner's email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Transfer Notes</label>
+            <textarea name="notes" class="form-control" rows="3" placeholder="Optional notes about this transfer"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="app.closeModal('transferModal')">Cancel</button>
+            <button type="submit" class="btn btn-primary">Initiate Transfer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
